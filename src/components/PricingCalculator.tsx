@@ -16,15 +16,18 @@ const PricingCalculator = ({ product }: PricingCalculatorProps) => {
       return product.basePrice * qty;
     }
 
-    // Find applicable price break
-    let applicableBreak = product.priceBreaks[0];
-    for (let i = 0; i < product.priceBreaks.length; i++) {
-      if (qty >= product.priceBreaks[i].minQty) {
-        applicableBreak = product.priceBreaks[i];
-      }
-    }
+    let bestTotal = product.basePrice * qty;
 
-    return applicableBreak.price * qty;
+    product.priceBreaks.forEach((priceBreak) => {
+      if (qty >= priceBreak.minQty) {
+        const total = priceBreak.price * qty;
+        if (total < bestTotal) {
+          bestTotal = total;
+        }
+      }
+    });
+
+    return bestTotal;
   };
 
   // Calculate discount amount

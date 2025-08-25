@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { Product } from '../types/Product'
 import './ProductCard.css'
 
@@ -7,6 +7,8 @@ interface ProductCardProps {
 }
 
 const ProductCard = ({ product }: ProductCardProps) => {
+  const navigate = useNavigate();
+
   // Handle product status display
   const getStatusBadge = (status: string) => {
     switch (status) {
@@ -125,7 +127,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
             className="btn btn-secondary l1"
             onClick={(e) => {
               e.preventDefault()
-              alert('Función de cotización por implementar')
+              navigate(`/quote/${product.id}`)
             }}
           >
             <span className="material-icons">calculate</span>

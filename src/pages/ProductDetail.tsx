@@ -1,5 +1,5 @@
 import { useState, useEffect, useContext } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import { products } from "../data/products";
 import { Product } from "../types/Product";
 import PricingCalculator from "../components/PricingCalculator";
@@ -8,6 +8,7 @@ import { CartContext } from "../context/CartContext";
 
 const ProductDetail = () => {
   const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
   const { addToCart } = useContext(CartContext);
   const [product, setProduct] = useState<Product | null>(null);
   const [selectedColor, setSelectedColor] = useState<string>("");
@@ -217,7 +218,7 @@ const ProductDetail = () => {
 
                 <button
                   className="btn btn-secondary cta1"
-                  onClick={() => alert("Función de cotización por implementar")}
+                   onClick={() => navigate(`/quote/${product.id}`)}
                 >
                   <span className="material-icons">calculate</span>
                   Solicitar cotización

@@ -7,6 +7,7 @@ interface PricingCalculatorProps {
 }
 
 const PricingCalculator = ({ product }: PricingCalculatorProps) => {
+  const MAX_QTY = 10000;
   const [quantity, setQuantity] = useState<number>(1);
   const [selectedBreak, setSelectedBreak] = useState<number>(0);
 
@@ -68,16 +69,18 @@ const PricingCalculator = ({ product }: PricingCalculatorProps) => {
         {/* Quantity Input */}
         <div className="quantity-section">
           <label className="quantity-label p1-medium">Cantidad</label>
+          
           <div className="quantity-input-group">
             <input
               type="number"
               value={quantity}
-              onChange={(e) =>
-                setQuantity(Math.max(1, parseInt(e.target.value) || 1))
-              }
+              onChange={(e) => {
+                const value = parseInt(e.target.value) || 1;
+                setQuantity(Math.max(1, Math.min(MAX_QTY, value)));
+              }}
               className="quantity-input p1"
               min="1"
-              max="10000"
+              max={MAX_QTY}
             />
             <span className="quantity-unit l1">unidades</span>
           </div>

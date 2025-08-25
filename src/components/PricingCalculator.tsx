@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { Product } from "../types/Product";
 import "./PricingCalculator.css";
+import { CartContext } from "../context/CartContext";
 
 interface PricingCalculatorProps {
   product: Product;
@@ -8,6 +9,8 @@ interface PricingCalculatorProps {
 
 const PricingCalculator = ({ product }: PricingCalculatorProps) => {
   const MAX_QTY = 10000;
+
+  const { addToCart } = useContext(CartContext);
   const [quantity, setQuantity] = useState<number>(1);
   const [selectedBreak, setSelectedBreak] = useState<number>(0);
 
@@ -69,7 +72,7 @@ const PricingCalculator = ({ product }: PricingCalculatorProps) => {
         {/* Quantity Input */}
         <div className="quantity-section">
           <label className="quantity-label p1-medium">Cantidad</label>
-          
+
           <div className="quantity-input-group">
             <input
               type="number"
@@ -173,8 +176,7 @@ const PricingCalculator = ({ product }: PricingCalculatorProps) => {
           <button
             className="btn btn-primary cta1"
             onClick={() => {
-              // Add to cart functionality
-              alert("Función de agregar al carrito por implementar");
+              addToCart(product, quantity)
             }}
           >
             <span className="material-icons">shopping_cart</span>

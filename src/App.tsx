@@ -1,8 +1,9 @@
-import { Routes, Route } from 'react-router-dom'
-import Header from './components/Header'
-import ProductList from './pages/ProductList'
-import ProductDetail from './pages/ProductDetail'
-import './App.css'
+import { Routes, Route } from "react-router-dom";
+import Header from "./components/Header";
+import ProductList from "./pages/ProductList";
+import ProductDetail from "./pages/ProductDetail";
+import CartPage from "./pages/CartPage"; // <-- nuevo
+import "./App.css";
 
 function App() {
   return (
@@ -12,10 +13,11 @@ function App() {
         <Routes>
           <Route path="/" element={<ProductList />} />
           <Route path="/product/:id" element={<ProductDetail />} />
+          <Route path="/cart" element={<CartPage />} />
         </Routes>
       </main>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
